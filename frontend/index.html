@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Realtime Sentiment Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Realtime Sentiment Dashboard</h1>
+
+  <div class="input-section">
+    <input id="inputText" type="text" placeholder="Type text here...">
+    <button onclick="sendText(inputText.value)">Send</button>
+  </div>
+
+  <div class="dashboard">
+    <div class="messages">
+      <h3>Live Messages</h3>
+      <div id="messages"></div>
+    </div>
+
+    <div class="charts">
+      <h3>Compound Score Over Time</h3>
+      <canvas id="chart" width="600" height="300"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Auto-send text as user types (real-time) with 400ms debounce
+    const inputText = document.getElementById("inputText");
+    let debounceTimeout;
+    inputText.addEventListener("input", () => {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = setTimeout(() => {
+        sendText(inputText.value);
+      }, 400);
+    });
+  </script>
+</body>
+</html>
